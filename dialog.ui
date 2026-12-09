@@ -19,7 +19,7 @@
   <widget class="QDialogButtonBox" name="buttonBox">
    <property name="geometry">
     <rect>
-     <x>30</x>
+     <x>-10</x>
      <y>240</y>
      <width>341</width>
      <height>32</height>
@@ -60,6 +60,23 @@
      <string>Hora</string>
     </property>
    </column>
+  </widget>
+  <widget class="QPushButton" name="limpar">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>240</y>
+     <width>131</width>
+     <height>29</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(255, 170, 255);
+color: rgb(0, 0, 0)</string>
+   </property>
+   <property name="text">
+    <string>Limpar histórico</string>
+   </property>
   </widget>
  </widget>
  <resources/>

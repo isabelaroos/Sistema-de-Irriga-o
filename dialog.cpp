@@ -12,7 +12,6 @@ Dialog::Dialog(QWidget *parent) :
 
     ui->historico->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->historico->setEditTriggers(QAbstractItemView::NoEditTriggers);
-
     atualizarHistorico();
 }
 
@@ -46,3 +45,10 @@ void Dialog::atualizarHistorico()
         }
     }
 }
+void Dialog::on_limpar_clicked()
+{
+    QSettings settings("Sistema de Irrigação", "SistemaIrrigacao");
+    settings.remove("historicoIrrigacao");
+    atualizarHistorico();
+}
+

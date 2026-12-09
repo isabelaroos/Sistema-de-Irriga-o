@@ -18,6 +18,9 @@ public:
     // Recarrega os registros do QSettings na tabela historico
     void atualizarHistorico();
 
+private slots:
+    void on_limpar_clicked();
+
 private:
     Ui::Dialog *ui;
 };
