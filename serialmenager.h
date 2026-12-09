@@ -2,15 +2,17 @@
 #define SERIALMENAGER_H
 
 #include <QObject>
-#include <QSerialPort> //conrcta ao usb
-class SerialMenager : public QObject {
+#include <QSerialPort> //conecta ao usb
+
+class SerialMenager : public QObject
+{
     Q_OBJECT
 public:
     explicit SerialMenager(QObject *parent = nullptr); //construtor que roda quando a classe é criada
-    ~SerialMenager(); //destrutor
+    ~SerialMenager();
 
     bool conectar(const QString &porta, qint32 baudRate); // abre o arduino
-    void desconectar(); //encerra coneccao com a porta serial
+    void desconectar();
     void enviarComando(const QString &comando);
 
 signals:
@@ -21,6 +23,7 @@ private slots:
 
 private:
     QSerialPort *serialPort; //representante do cabo usb
+    QByteArray bufferSerial;
 };
 
 #endif

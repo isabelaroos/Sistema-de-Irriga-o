@@ -1,11 +1,15 @@
 #ifndef IRRIGACAOMENAGER_H
 #define IRRIGACAOMENAGER_H
 
+#include <QObject>
 #include <QString>
+#include <QStringList>
 
-class IrrigacaoMenager {
+class IrrigacaoMenager : public QObject
+{
+    Q_OBJECT
 public:
-    IrrigacaoMenager();
+    explicit IrrigacaoMenager(QObject *parent = nullptr);
     void processarDados(const QString &mensagem);
     QString getUmidadeAtual() const;
     QString getUltimaIrrigacao() const;
@@ -15,4 +19,4 @@ private:
     QString ultimaIrrigacao;
 };
 
-#endif
+#endif // IRRIGACAOMENAGER_H

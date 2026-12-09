@@ -15,6 +15,9 @@ public:
     explicit Dialog(QWidget *parent = nullptr);
     ~Dialog();
 
+    // Recarrega os registros do QSettings na tabela historico
+    void atualizarHistorico();
+
 private:
     Ui::Dialog *ui;
 };

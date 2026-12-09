@@ -1,11 +1,15 @@
 #include "irrigacaomenager.h"
+#include <QStringList>
+#include <QString>
 
-IrrigacaoMenager::IrrigacaoMenager() {
+IrrigacaoMenager::IrrigacaoMenager(QObject *parent) : QObject(parent)
+{
     umidadeAtual = "0%";
     ultimaIrrigacao = "Nunca";
 }
 
-void IrrigacaoMenager::processarDados(const QString &mensagem) {
+void IrrigacaoMenager::processarDados(const QString &mensagem)
+{
     // Divide a mensagem usando a vírgula como separador (ex: "45,14:30")
     QStringList partes = mensagem.trimmed().split(',');
 
@@ -15,10 +19,12 @@ void IrrigacaoMenager::processarDados(const QString &mensagem) {
     }
 }
 
-QString IrrigacaoMenager::getUmidadeAtual() const {
+QString IrrigacaoMenager::getUmidadeAtual() const
+{
     return umidadeAtual;
 }
 
-QString IrrigacaoMenager::getUltimaIrrigacao() const {
+QString IrrigacaoMenager::getUltimaIrrigacao() const
+{
     return ultimaIrrigacao;
 }

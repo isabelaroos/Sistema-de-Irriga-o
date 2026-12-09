@@ -10,12 +10,21 @@ Dialog::Dialog(QWidget *parent) :
 {
     ui->setupUi(this);
 
-    // Ajusta as colunas para preencherem a largura da tabela do Dialog
     ui->historico->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->historico->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
+    atualizarHistorico();
+}
+
+Dialog::~Dialog()
+{
+    delete ui;
+}
+
+void Dialog::atualizarHistorico()
+{
     // Carrega os dados salvos no QSettings
-    QSettings settings("MinhaEmpresa", "SistemaIrrigacao");
+    QSettings settings("Sistema de Irrigação", "SistemaIrrigacao");
     QStringList historico = settings.value("historicoIrrigacao", QStringList()).toStringList();
 
     ui->historico->setRowCount(0);
@@ -36,9 +45,4 @@ Dialog::Dialog(QWidget *parent) :
             ui->historico->setItem(linha, 1, itemHora); // Coluna Hora
         }
     }
-}
-
-Dialog::~Dialog()
-{
-    delete ui;
 }

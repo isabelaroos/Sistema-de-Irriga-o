@@ -2,12 +2,12 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "serialmenager.h"
 #include "irrigacaomenager.h"
+#include "serialmenager.h"
 
-QT_BEGIN_NAMESPACE
-namespace Ui { class MainWindow; }
-QT_END_NAMESPACE
+namespace Ui {
+class MainWindow;
+}
 
 class MainWindow : public QMainWindow
 {
@@ -19,7 +19,7 @@ public:
 
 private slots:
     void on_actionVer_Historico_triggered();
-    void on_botao_irrigar_clicked;
+    void on_botao_irrigar_clicked();
     void on_botao_fechar_clicked();
 
 private:
@@ -28,4 +28,4 @@ private:
     IrrigacaoMenager *irrigacaoMenager;
 };
 
-#endif // MAINWINDOW_H
+#endif
