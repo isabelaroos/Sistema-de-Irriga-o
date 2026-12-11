@@ -47,6 +47,7 @@ void SerialMenager::lerPorta()
         QByteArray linha = bufferSerial.left(indiceQuebra);
         bufferSerial.remove(0, indiceQuebra + 1);
 
+
         emit dadosRecebidos(QString::fromUtf8(linha).trimmed()); //transforma p/ string
     }
 }

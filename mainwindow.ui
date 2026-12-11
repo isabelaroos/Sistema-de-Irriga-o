@@ -67,7 +67,7 @@
       <widget class="QLabel" name="dados_ultima">
        <property name="font">
         <font>
-         <pointsize>10</pointsize>
+         <pointsize>12</pointsize>
         </font>
        </property>
        <property name="styleSheet">
@@ -125,7 +125,7 @@ color: black;</string>
       <widget class="QLabel" name="dados_atual">
        <property name="font">
         <font>
-         <pointsize>10</pointsize>
+         <pointsize>12</pointsize>
         </font>
        </property>
        <property name="styleSheet">
